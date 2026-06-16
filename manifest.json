@@ -1,0 +1,20 @@
+{
+    "name" : "Book Marker",
+    "description" : "Notes the important video location",
+    "version" : "1.0",
+    "permissions" : ["storage","activeTab","scripting","tabs"],
+    "host_permissions" : ["https://*.youtube.com/*"],
+    "background" : {
+        "service_worker" : "background.js"
+    },
+    "content_scripts" : [{
+        "matches" : ["https://*.youtube.com/*"],
+        "js" : ["scripts/content.js"],
+        "css" : ["scripts/content.css"]
+    }],
+    "action" : {
+        "default_popup" : "popup/popup.html"
+    },
+    "manifest_version" : 3
+
+}
